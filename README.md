@@ -1,58 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Telugu Unicode to Non-Unicode Converter</title>
-    <style>
-        body { font-family: Arial, sans-serif; padding: 2rem; background: #fafafa; }
-        h1 { font-size: 1.8rem; font-weight: bold; text-align: center; margin-bottom: 1rem; }
-        textarea { width: 100%; min-height: 120px; margin-bottom: 1rem; font-size: 1.1rem; padding: 0.5rem; }
-        button { font-size: 1rem; padding: 0.7rem 1.3rem; cursor: pointer; }
-        .container { max-width: 800px; margin: auto; }
-    </style>
+<meta charset="UTF-8">
+<title>Telugu Unicode to AnuScript Converter</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    padding:20px;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+}
+h1{
+    text-align:center;
+    font-weight:bold;
+}
+textarea{
+    width:100%;
+    height:140px;
+    font-size:18px;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    padding:10px 20px;
+    font-size:16px;
+    cursor:pointer;
+}
+.footer{
+    text-align:center;
+    margin-top:10px;
+    font-weight:bold;
+}
+</style>
 </head>
+
 <body>
-
 <div class="container">
-    <!-- Developer credit -->
-    <h1><b>Developer: Shiva</b></h1>
 
-    <label><strong>Enter Telugu Unicode Text:</strong></label>
-    <textarea id="unicodeInput" placeholder="Paste Unicode Telugu here..."></textarea>
+<h1>Telugu Unicode → AnuScript Converter</h1>
+<div class="footer">Developer: <b>Shiva</b></div>
 
-    <button onclick="convertText()">Convert to Non-Unicode</button>
+<label>Unicode Telugu Text</label>
+<textarea id="unicode"></textarea>
 
-    <label><strong>Converted Non-Unicode Output:</strong></label>
-    <textarea id="nonUnicodeOutput" readonly></textarea>
+<button onclick="convert()">Convert</button>
+
+<label>AnuScript / Non-Unicode Output</label>
+<textarea id="legacy"></textarea>
+
 </div>
 
 <script>
-    // ===== 1. Mapping Table =====
-    // This must be expanded to cover all Telugu Unicode → specific legacy codes.
-    // Example values: replace the right side with actual legacy font glyphs.
-    const unicodeToNonUnicodeMap = {
-        "అ": "a", // example only — replace with actual legacy glyph
-        "ఆ": "aa", // example only
-        "ఇ": "i",
-        "ఈ": "ii",
-        "ఉ": "u",
-        "ఊ": "uu",
-        // Add all Telugu chars you need here
-    };
+// =====================
+// BASIC UNICODE → ANUSCRIPT MAP
+// =====================
+const map = {
+"అ":"A","ఆ":"B","ఇ":"C","ఈ":"D","ఉ":"E","ఊ":"F",
+"ఎ":"G","ఏ":"H","ఐ":"I","ఒ":"J","ఓ":"K","ఔ":"L",
 
-    // ===== 2. Conversion Function =====
-    function convertText() {
-        const input = document.getElementById("unicodeInput").value;
-        let result = "";
+"క":"M","ఖ":"N","గ":"O","ఘ":"P","ఙ":"Q",
+"చ":"R","ఛ":"S","జ":"T","ఝ":"U","ఞ":"V",
+"ట":"W","ఠ":"X","డ":"Y","ఢ":"Z","ణ":"a",
+"త":"b","థ":"c","ద":"d","ధ":"e","న":"f",
+"ప":"g","ఫ":"h","బ":"i","భ":"j","మ":"k",
+"య":"l","ర":"m","ల":"n","వ":"o",
+"శ":"p","ష":"q","స":"r","హ":"s","ళ":"t",
 
-        for (let char of input) {
-            // direct map or keep unchanged if not in mapping
-            result += unicodeToNonUnicodeMap[char] ?? char;
-        }
+"ా":"A","ి":"i","ీ":"I","ు":"u","ూ":"U",
+"ృ":"R","ె":"e","ే":"E","ై":"Y",
+"ొ":"o","ో":"O","ౌ":"W",
 
-        document.getElementById("nonUnicodeOutput").value = result;
+"్":"्",
+
+"ం":"M","ః":"H","ँ":"~"
+};
+
+// =====================
+// CONVERSION FUNCTION
+// =====================
+function convert(){
+    let text = document.getElementById("unicode").value;
+
+    // Step 1: Handle 'ి' (pre-base vowel) reposition
+    text = text.replace(/([క-హ])ి/g, "i$1");
+
+    // Step 2: Replace characters using map
+    let out = "";
+    for(let ch of text){
+        out += map[ch] !== undefined ? map[ch] : ch;
     }
+
+    document.getElementById("legacy").value = out;
+}
 </script>
 
 </body>
